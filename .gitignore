@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+.env
+
+# RL saved models & logs
+backend/rl/saved_models/
+backend/rl/logs/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Pip log
+backend/pip_install.log
+
+# OS
+.DS_Store
+Thumbs.db

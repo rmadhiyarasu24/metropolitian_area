@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Minimal 5x5 Manhattan-style grid network for SUMO.
+  Generated as a template – replace with `netgenerate` output for production use.
+  Usage: netgenerate --grid --grid.number=5 --grid.length=200 -o city.net.xml
+-->
+<configuration>
+  <!-- Run netgenerate to produce the actual city.net.xml: -->
+  <!-- netgenerate --grid --grid.number=5 --grid.length=200 -o sumo_config/city.net.xml -->
+</configuration>

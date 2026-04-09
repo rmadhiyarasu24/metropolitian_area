@@ -1,0 +1,666 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   NOVA Digital Twin – Global Stylesheet
+   Design system: dark sci-fi aesthetic with cyan & amber accents
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* ── 0. Reset & Base ─────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Colours */
+  --bg-void:       #050c15;
+  --bg-deep:       #080f1e;
+  --bg-surface:    #0d1b2e;
+  --bg-panel:      rgba(10, 22, 42, 0.8);
+  --bg-card:       rgba(13, 27, 46, 0.7);
+  --bg-hover:      rgba(20, 40, 70, 0.8);
+
+  --cyan:          #00d4ff;
+  --cyan-dim:      #0090bb;
+  --cyan-glow:     rgba(0, 212, 255, 0.15);
+  --amber:         #ffb347;
+  --amber-glow:    rgba(255, 179, 71,  0.15);
+  --green:         #39ff8e;
+  --green-glow:    rgba(57, 255, 142, 0.15);
+  --red:           #ff4d6d;
+  --red-glow:      rgba(255, 77, 109,  0.15);
+  --purple:        #b84fff;
+  --purple-glow:   rgba(184, 79, 255,  0.15);
+
+  --text-primary:  #e8f4ff;
+  --text-secondary:#7a9bbf;
+  --text-muted:    #3a5070;
+  --border:        rgba(0, 212, 255, 0.12);
+  --border-bright: rgba(0, 212, 255, 0.35);
+
+  /* Typography */
+  --font-sans:  'Inter', system-ui, sans-serif;
+  --font-mono:  'JetBrains Mono', monospace;
+
+  /* Spacing */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  /* Transitions */
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  font-family: var(--font-sans);
+  background: var(--bg-void);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+/* ── 1. Layout ───────────────────────────────────────────────────────────── */
+.app {
+  display: grid;
+  grid-template-rows: 56px 1fr;
+  grid-template-columns: 280px 1fr 300px;
+  grid-template-areas:
+    "header  header  header"
+    "sidebar map     panel";
+  height: 100vh;
+  width: 100vw;
+  gap: 0;
+  background: var(--bg-void);
+}
+
+/* ── 2. Header ───────────────────────────────────────────────────────────── */
+.header {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: rgba(5, 12, 21, 0.95);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  z-index: 100;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-logo {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, var(--cyan), var(--purple));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--bg-void);
+  flex-shrink: 0;
+}
+
+.header-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header-subtitle {
+  font-size: 11px;
+  color: var(--text-secondary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  font-family: var(--font-mono);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-dot.live {
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.status-dot.idle   { background: var(--text-muted); }
+.status-dot.warn   { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+.status-dot.error  { background: var(--red);   box-shadow: 0 0 8px var(--red);   }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* ── 3. Left sidebar ─────────────────────────────────────────────────────── */
+.sidebar {
+  grid-area: sidebar;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 12px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* ── 4. Map area ─────────────────────────────────────────────────────────── */
+.map-container {
+  grid-area: map;
+  position: relative;
+  background: var(--bg-deep);
+  overflow: hidden;
+}
+
+.city-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── 5. Right panel ──────────────────────────────────────────────────────── */
+.right-panel {
+  grid-area: panel;
+  background: var(--bg-panel);
+  border-left: 1px solid var(--border);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 12px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* ── 6. Cards ────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.card:hover {
+  border-color: var(--border-bright);
+  background: var(--bg-hover);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.card-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-title-icon {
+  width: 16px;
+  height: 16px;
+  opacity: 0.7;
+}
+
+/* ── 7. KPI tiles ────────────────────────────────────────────────────────── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.kpi {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  transition: all 0.2s var(--ease);
+}
+
+.kpi:hover { border-color: var(--border-bright); }
+
+.kpi-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.kpi-value {
+  font-size: 20px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  line-height: 1;
+}
+
+.kpi-unit {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-left: 2px;
+}
+
+.kpi-delta {
+  font-size: 10px;
+  margin-top: 3px;
+  font-family: var(--font-mono);
+}
+
+.val-cyan   { color: var(--cyan);   }
+.val-amber  { color: var(--amber);  }
+.val-green  { color: var(--green);  }
+.val-red    { color: var(--red);    }
+.val-purple { color: var(--purple); }
+
+/* ── 8. Traffic light badges ─────────────────────────────────────────────── */
+.signal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 240px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.signal-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  font-size: 11px;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+}
+
+.signal-item:hover { border-color: var(--border); }
+
+.signal-light {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.signal-light.green  { background: var(--green);  box-shadow: 0 0 6px var(--green);  }
+.signal-light.yellow { background: var(--amber);  box-shadow: 0 0 6px var(--amber);  }
+.signal-light.red    { background: var(--red);    box-shadow: 0 0 6px var(--red);    }
+
+.signal-id    { color: var(--text-secondary); font-family: var(--font-mono); flex: 1; }
+.signal-time  { color: var(--cyan); font-family: var(--font-mono); font-size: 11px; }
+
+/* ── 9. Feed rows ────────────────────────────────────────────────────────── */
+.feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 200px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.feed-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  font-size: 11px;
+  font-family: var(--font-mono);
+  border: 1px solid transparent;
+  transition: border-color 0.15s;
+}
+
+.feed-item:hover { border-color: var(--border); }
+
+.feed-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.feed-label { color: var(--text-secondary); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.feed-value { color: var(--text-primary); flex-shrink: 0; }
+
+.badge {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-green  { background: var(--green-glow);  color: var(--green);  border: 1px solid var(--green);  }
+.badge-amber  { background: var(--amber-glow);  color: var(--amber);  border: 1px solid var(--amber);  }
+.badge-red    { background: var(--red-glow);    color: var(--red);    border: 1px solid var(--red);    }
+.badge-cyan   { background: var(--cyan-glow);   color: var(--cyan);   border: 1px solid var(--cyan);   }
+.badge-purple { background: var(--purple-glow); color: var(--purple); border: 1px solid var(--purple); }
+
+/* ── 10. Buttons ─────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid;
+  transition: all 0.2s var(--ease);
+  font-family: var(--font-sans);
+  letter-spacing: 0.02em;
+}
+
+.btn-cyan {
+  background: var(--cyan-glow);
+  border-color: var(--cyan-dim);
+  color: var(--cyan);
+}
+.btn-cyan:hover {
+  background: rgba(0, 212, 255, 0.25);
+  border-color: var(--cyan);
+  box-shadow: 0 0 16px var(--cyan-glow);
+}
+
+.btn-amber {
+  background: var(--amber-glow);
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.btn-amber:hover {
+  background: rgba(255, 179, 71, 0.25);
+  box-shadow: 0 0 16px var(--amber-glow);
+}
+
+.btn-red {
+  background: var(--red-glow);
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── 11. Charts ──────────────────────────────────────────────────────────── */
+.chart-wrap {
+  width: 100%;
+  height: 130px;
+}
+
+/* ── 12. City canvas (SVG-based map) ─────────────────────────────────────── */
+.city-grid-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.city-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Road edges */
+.road-edge {
+  stroke: #0f2440;
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke 0.4s;
+}
+
+.road-edge.free       { stroke: #0f2440; }
+.road-edge.moderate   { stroke: #1a3a60; }
+.road-edge.congested  { stroke: #4a2010; }
+.road-edge.gridlock   { stroke: #7a1020; }
+
+/* Intersection nodes */
+.intersection-node {
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.intersection-node circle {
+  fill: var(--bg-surface);
+  stroke-width: 1.5;
+}
+
+.intersection-node.green-phase circle  { stroke: var(--green);  filter: drop-shadow(0 0 4px var(--green));  }
+.intersection-node.yellow-phase circle { stroke: var(--amber);  filter: drop-shadow(0 0 4px var(--amber));  }
+.intersection-node.red-phase circle    { stroke: var(--red);    filter: drop-shadow(0 0 4px var(--red));    }
+
+/* Vehicles */
+.vehicle-dot {
+  fill: var(--cyan);
+  opacity: 0.8;
+  transition: cx 0.3s ease, cy 0.3s ease;
+}
+
+.vehicle-dot.waiting { fill: var(--red); opacity: 0.6; }
+.vehicle-dot.slow    { fill: var(--amber); }
+
+/* Transit vehicles */
+.transit-bus   { fill: var(--purple); }
+.transit-metro { fill: var(--amber);  }
+
+/* Rideshare zones */
+.rideshare-zone {
+  fill: var(--cyan-glow);
+  stroke: var(--cyan);
+  stroke-width: 0.5;
+  opacity: 0.7;
+}
+
+/* Heatmap overlay cells */
+.heat-cell {
+  opacity: 0.3;
+  transition: opacity 0.5s;
+}
+
+/* ── 13. Overlays ────────────────────────────────────────────────────────── */
+.map-legend {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-size: 10px;
+  backdrop-filter: blur(8px);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  color: var(--text-secondary);
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.map-overlay-clock {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 16px;
+  font-size: 13px;
+  font-family: var(--font-mono);
+  color: var(--cyan);
+  backdrop-filter: blur(8px);
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+
+.map-controls {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ── 14. Progress bars ───────────────────────────────────────────────────── */
+.progress-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bg-surface);
+  overflow: hidden;
+  width: 100%;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.5s var(--ease);
+}
+
+/* ── 15. Dividers ────────────────────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 0;
+}
+
+/* ── 16. Scrollbar ───────────────────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 4px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: var(--border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-bright); }
+
+/* ── 17. Animations ──────────────────────────────────────────────────────── */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes glow   { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.4); } }
+@keyframes scan   {
+  0%   { background-position: 0% 0%; }
+  100% { background-position: 0% 200%; }
+}
+
+.animate-fade { animation: fadeIn 0.4s var(--ease) both; }
+.animate-glow { animation: glow 3s ease-in-out infinite; }
+
+/* Scanline decoration on the map */
+.city-grid-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.06) 2px,
+    rgba(0, 0, 0, 0.06) 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Corner accent lines on map */
+.corner-accent {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.corner-accent.tl { top: 12px;   left: 12px;   border-top: 2px solid var(--cyan); border-left:  2px solid var(--cyan); }
+.corner-accent.tr { top: 12px;   right: 12px;  border-top: 2px solid var(--cyan); border-right: 2px solid var(--cyan); }
+.corner-accent.bl { bottom: 12px;left: 12px;   border-bottom: 2px solid var(--cyan); border-left:  2px solid var(--cyan); }
+.corner-accent.br { bottom: 12px;right: 12px;  border-bottom: 2px solid var(--cyan); border-right: 2px solid var(--cyan); }
+
+/* ── 18. Action log ──────────────────────────────────────────────────────── */
+.action-log {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+  max-height: 150px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.log-line {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+  padding: 2px 4px;
+  border-radius: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.log-line.info  { color: var(--cyan); }
+.log-line.warn  { color: var(--amber); }
+.log-line.error { color: var(--red); }
+.log-line.ok    { color: var(--green); }
+
+/* ── 19. Connection banner ───────────────────────────────────────────────── */
+.connection-banner {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  background: rgba(255, 77, 109, 0.15);
+  border: 1px solid var(--red);
+  border-radius: 20px;
+  padding: 6px 18px;
+  font-size: 12px;
+  color: var(--red);
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.3s ease;
+}
